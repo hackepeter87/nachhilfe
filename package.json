@@ -17,6 +17,7 @@
     "build": "tsc -b && vite build && npm run review:check-production",
     "review:check-production": "node scripts/review-build-check.mjs",
     "security:audit": "node scripts/security-audit.mjs",
+    "security:verify-container-candidates": "node scripts/verify-container-candidates.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "lint": "eslint .",

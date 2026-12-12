@@ -5,6 +5,33 @@ Compose sowie GitHub Actions. Es erstellt ausschließlich Pull Requests und
 besitzt keine Berechtigung, Branch-Schutz, CI, Releases oder Deployments zu
 umgehen. Auto-Merge ist deaktiviert.
 
+## Container-Candidates unveraenderlich pruefen
+
+Lokale Docker-Tags sind Cache-Zustaende und kein Nachweis fuer den aktuellen
+Inhalt einer Registry. Vor Aussagen zu CVE- oder Release-Blockern ist deshalb
+immer der repositorylokale Pruefpfad auszufuehren:
+
+```bash
+npm run security:verify-container-candidates
+```
+
+Das Skript liest die Candidate-Tags der `build`- und `runtime`-Stage aus dem
+Dockerfile. Es zieht jeden Tag explizit neu, berechnet den aktuellen
+Remote-Manifest-Digest aus `docker buildx imagetools inspect --raw`, zieht danach
+die Referenz `tag@sha256:...` und verwendet nur diese unveraenderliche Referenz
+fuer Laufzeit-, Paket- und HIGH/CRITICAL-Scans. Build- und Runtime-Image werden
+getrennt ausgewiesen. Trivy wird standardmaessig als frisch aufgeloestes
+`aquasec/trivy:0.77.0`-Image mit einer neuen Datenbank ausgefuehrt.
+
+Die Ausgabe nennt Candidate-Tag, Digest, immutable Referenz, relevante
+Laufzeitversionen und Alpine-Pakete. Ein erfolgreicher Scan ist nur Evidenz fuer
+die dabei ausgegebenen Digests und den Zeitpunkt des Laufs. Scanner-Funde muessen
+mit den offiziellen Alpine-, Node-, Nginx- oder sonstigen zustaendigen
+Upstream-Advisories abgeglichen werden. Ohne Registry-Zugriff, Docker,
+Scanner-Datenbank oder offizielle Advisory-Evidenz darf weder "Blocker besteht"
+noch "Blocker ist behoben" behauptet werden. Das Skript baut, publiziert,
+promotet oder deployt keine Images und fuegt keine Suppressionen hinzu.
+
 ## Aktivierung
 
 1. Die Mend-Renovate-GitHub-App nur für `hackepeter87/nachhilfe` installieren.
