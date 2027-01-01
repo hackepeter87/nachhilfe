@@ -15,7 +15,9 @@
   ],
   "timezone": "Europe/Berlin",
   "schedule": ["before 6am on Monday"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "automerge": false,
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
@@ -43,7 +45,7 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Node und Node-Typen bleiben auf Major 24",
+      "description": "Node und Node-Typen bleiben auf Major 24 LTS",
       "matchPackageNames": ["node", "@types/node"],
       "allowedVersions": "<25"
     },
@@ -52,6 +54,12 @@
       "matchManagers": ["npm"],
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "React-Plugin bleibt bis zur Behebung des optionalen Babel-8-Peer-Konflikts auf 6.0.3",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@vitejs/plugin-react"],
+      "allowedVersions": "<=6.0.3"
     },
     {
       "description": "Runtime-Abhängigkeiten gemeinsam aktualisieren",
