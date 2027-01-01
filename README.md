@@ -34,14 +34,14 @@ Die manuelle Erprobung von 0.30.0 hat trotz grüner technischer Prüfungen erheb
 
 ## Voraussetzungen
 
-- Node.js 24.15 oder neuer
+- Node.js 24.24 oder neuer innerhalb der 24-LTS-Linie
 - npm (im Lockfile wurde npm 11 verwendet)
 - Für E2E-Tests: Playwright Chromium und WebKit
 - Optional: Docker oder Podman für das Container-Image
 
 Die Datei `.nvmrc` legt weiterhin Node 24 LTS fest. Seit der
 [Toolchain-Migration vom 10.10.2026](docs/toolchain-migration-2026-10-10.md)
-ist mindestens Node 24.15 erforderlich; `@types/node` folgt weiterhin Major 24.
+ist mindestens Node 24.24 erforderlich; `@types/node` folgt weiterhin Major 24.
 TypeScript 7 bleibt bis zur offiziellen Unterstützung durch typescript-eslint
 zurückgestellt.
 
