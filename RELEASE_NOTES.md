@@ -1,5 +1,14 @@
 # Mathe-Reise
 
+## Sichere Software- und Container-Wartung 0.32.16
+
+- Node 24.24 LTS, React 19.3.1, Vite 8.4.6, Vitest 5.1.2, Playwright 1.66.1, ESLint 10.17 und die kompatiblen Testwerkzeuge sind aktualisiert.
+- Gepinnte transitive Fixstände beseitigen alle bekannten npm-Funde ab `moderate`; `npm audit` ist sauber.
+- Build und Runtime verwenden frisch aus der Registry aufgelöste, immutable gepinnte Basisimages. Die finale Build- und Runtime-Stage melden jeweils null HIGH/CRITICAL-Befunde.
+- Das Runtime-Image wechselt auf das offizielle `nginx/nginx-unprivileged`-Repository und enthält Nginx 1.30.9 mit aktuellen Alpine-Paketen.
+- Der repositorylokale Prüfpfad verhindert CVE- und Release-Bewertungen anhand veralteter lokaler Docker-Tags.
+- App 0.32.16 verwendet unverändert Katalog 0.31.7 und Schema 20. Aufgaben, Lernlogik und gespeicherte Profile ändern sich nicht. Details stehen im [Releasebericht 0.32.16](docs/release-0.32.16.md).
+
 ## Vorhersehbare und unterstützende Lernrunden 0.32.15
 
 - Jede Etappe umfasst verlässlich acht Aufgaben; der Fortschrittszähler und der semantische Fortschrittsbalken bleiben während der Runde stabil.
